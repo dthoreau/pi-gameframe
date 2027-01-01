@@ -52,11 +52,11 @@ def process_dir(dirname):
     config = configparser.ConfigParser()
     try:
         config.read(join(dirname, "config.ini"))
-    except config.Errpr:
-        print("No config.ini")
-        exit
+    except configparser.Error:
+        print("Invalid config.ini")
+        config.clear()
 
-    hold_ms = int(config["animation"]["hold"])
+    hold_ms = config.getint("animation", "hold", fallback=200)
 
     unicornhathd.rotation(0)
     unicornhathd.brightness(0.6)
